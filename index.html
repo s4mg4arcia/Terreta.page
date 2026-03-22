@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Terreta</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Left Sidebar: Navigation -->
+        <aside class="sidebar-left">
+            <nav class="sidebar-nav">
+                <a href="#view-home" class="nav-item active-nav">
+                    <span class="material-icons">home</span>
+                    <span class="nav-text">Inicio</span>
+                </a>
+                <a href="#view-lore" class="nav-item">
+                    <span class="material-icons">history</span>
+                    <span class="nav-text">LORE</span>
+                </a>
+                <a href="#view-title-holders" class="nav-item">
+                    <span class="material-icons">emoji_events</span>
+                    <span class="nav-text">Títulos</span>
+                </a>
+                <a href="#view-calendar" class="nav-item">
+                    <span class="material-icons">event</span>
+                    <span class="nav-text">Planes</span>
+                </a>
+                <a href="#view-pablo-quotes" class="nav-item">
+                    <span class="material-icons">chat_bubble</span>
+                    <span class="nav-text">Frases</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content App Container -->
+        <main class="main-content">
+            <h1 class="app-group-title">La Terreta 土地 🏴‍☠️</h1>
+
+            <!-- HOME VIEW -->
+            <div id="view-home" class="view active">
+                <header class="main-header">
+                    <div class="header-content">
+                        <img id="user-avatar-button" src="https://via.placeholder.com/64" alt="Avatar de Usuario"
+                            class="user-avatar-button">
+                        <div class="user-controls">
+                            <select id="user-select" class="user-select-dropdown"></select>
+                            <div class="quote-container">
+                                <p id="user-quote-status" class="user-quote-status" contenteditable="false"
+                                    spellcheck="false" title="Tu frase"></p>
+                                <button id="save-quote-btn" class="save-quote-btn" title="Editar frase">
+                                    <span class="material-icons" id="quote-btn-icon">edit</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="feed">
+                    <div class="flags-container">
+                        <img src="assests/valencia_waving.gif" alt="Bandera de Valencia" class="flag-gif">
+                        <img src="assests/holland_waving.gif" alt="Bandera de Holanda" class="flag-gif">
+                        <img src="assests/china_waving.gif" alt="Bandera de China" class="flag-gif">
+                    </div>
+                </section>
+            </div>
+
+            <!-- LORE VIEW -->
+            <div id="view-lore" class="view">
+                <div class="widget">
+                    <h2 class="widget-title">LORE</h2>
+                    <p>Esta es la épica historia de nuestro grupo...</p>
+                </div>
+            </div>
+
+            <!-- RECORDS VIEW -->
+            <div id="view-title-holders" class="view">
+                <div class="widget">
+                    <h2 class="widget-title">Títulos</h2>
+                    <ul id="leaderboard-list">
+                        <!-- Loaded from JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CALENDAR VIEW -->
+            <div id="view-calendar" class="view">
+                <div class="widget">
+                    <h2 class="widget-title">Próximos Planes</h2>
+                    <div id="calendar-view"></div>
+                    <form id="add-event-form">
+                        <input type="text" id="event-title" placeholder="Título del Evento" required>
+                        <input type="date" id="event-date" required>
+                        <button type="submit">Añadir Evento</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- PABLO VIEW -->
+            <div id="view-pablo-quotes" class="view">
+                <div class="widget">
+                    <h2 class="widget-title">Frases Célebres</h2>
+                    <div id="pablo-quotes-feed"></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Slide-out User Menu -->
+    <aside class="user-menu-panel" id="user-menu-panel">
+        <div class="menu-header">
+            <img id="menu-user-avatar" src="https://via.placeholder.com/40" alt="Avatar de Usuario">
+            <span id="menu-user-name">Nombre de Usuario</span>
+        </div>
+        <nav class="user-menu-nav">
+            <a href="#" class="user-menu-item">Perfil</a>
+            <a href="#" class="user-menu-item">Ajustes</a>
+            <a href="#" class="user-menu-item">Cerrar Sesión</a>
+        </nav>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="image-modal">
+        <span id="close-modal" class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img" alt="Avatar Expandido">
+    </div>
+    
+    <!-- History Carousel Modal -->
+    <div id="history-modal" class="history-modal">
+        <span id="close-history-modal" class="close-modal">&times;</span>
+        <h2 class="history-title">El Baúl de los Recuerdos</h2>
+        <div class="history-carousel" id="history-carousel">
+            <!-- Items injected by JS -->
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
